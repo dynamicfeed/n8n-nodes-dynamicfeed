@@ -1,0 +1,42 @@
+# NOTE: GitHub web UI step — move this file to .github/workflows/publish.yml
+# (the push token lacks workflow scope; use "Add file" on github.com).
+#
+# Publishes this n8n community node to npm with a provenance statement.
+#
+# n8n requires (since May 1 2026) that community nodes submitted for
+# verification are published from a GitHub Actions workflow with npm
+# provenance — local-machine publishes fail @n8n/scan-community-package.
+#
+# One-time setup (pick one):
+#   A) npmjs.com → package settings → Publish access → Trusted Publishers →
+#      Add GitHub Actions (owner: dynamicfeed, repo: n8n-nodes-dynamicfeed,
+#      workflow: publish.yml). No secret needed (requires npm >= 11.5 in CI).
+#   B) npmjs.com → Granular Access Token scoped to this package → save as
+#      NPM_TOKEN in this repo's Actions secrets.
+#
+# Release: bump version in package.json, commit, then:
+#   git tag 0.1.1 && git push origin 0.1.1
+name: Publish to npm
+
+on:
+  push:
+    tags: ['*.*.*']
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm ci
+      - run: npm run build
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
