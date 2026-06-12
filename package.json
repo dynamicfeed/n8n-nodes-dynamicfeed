@@ -1,0 +1,65 @@
+{
+	"name": "n8n-nodes-dynamicfeed",
+	"version": "0.1.1",
+	"description": "n8n community node for Dynamic Feed (dynamicfeed.ai) \u2014 live, verifiable data for AI workflows: weather, earthquakes, signed hazard scans, CVE checks, reality checks, parametric attestations and Ed25519-signed receipts.",
+	"keywords": [
+		"n8n-community-node-package",
+		"dynamicfeed",
+		"live-data",
+		"weather",
+		"earthquakes",
+		"hazards",
+		"cve",
+		"ed25519",
+		"signed-data",
+		"parametric",
+		"oracle"
+	],
+	"license": "MIT",
+	"homepage": "https://dynamicfeed.ai",
+	"author": {
+		"name": "Dynamic Feed",
+		"email": "hello@dynamicfeed.ai"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/dynamicfeed/n8n-nodes-dynamicfeed.git"
+	},
+	"engines": {
+		"node": ">=20.15"
+	},
+	"main": "index.js",
+	"scripts": {
+		"build": "rimraf dist .tsbuildinfo && tsc && gulp build:icons",
+		"dev": "tsc --watch",
+		"format": "prettier nodes credentials --write",
+		"lint": "eslint nodes credentials package.json",
+		"lintfix": "eslint nodes credentials package.json --fix",
+		"prepublishOnly": "npm run build && eslint -c .eslintrc.prepublish.js nodes credentials package.json"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"credentials": [
+			"dist/credentials/DynamicFeedApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/DynamicFeed/DynamicFeed.node.js"
+		]
+	},
+	"devDependencies": {
+		"@typescript-eslint/parser": "~8.32.0",
+		"eslint": "^8.57.0",
+		"eslint-plugin-n8n-nodes-base": "^1.16.3",
+		"gulp": "^5.0.0",
+		"n8n-workflow": "*",
+		"prettier": "^3.5.3",
+		"rimraf": "^5.0.10",
+		"typescript": "^5.8.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
